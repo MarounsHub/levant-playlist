@@ -3,7 +3,7 @@
 Builds levant.m3u: Lebanese, Israeli and pan-Arab MBC channels from the iptv-org lists.
 
 Same channel rules as the Levant TV Google TV app:
-  - Lebanon: everything in iptv-org's lb list
+  - Lebanon: everything in iptv-org's lb list, plus Fairuz and Bab Al Hara from the sa list
   - Israel:  everything in iptv-org's il list
   - MBC:     MBC channels from the ae and sa lists, without the Egyptian (Masr/Egypt) and Persian feeds
 
@@ -21,10 +21,12 @@ STREAMS = RAW + "/iptv/master/streams/{code}.m3u"
 LOGOS = RAW + "/database/master/data/logos.csv"
 OUTPUT = "levant.m3u"
 
+# (group, country lists, accept(country, name))
 SECTIONS = [
-    ("Lebanon", ["lb"], lambda name: True),
-    ("Israel", ["il"], lambda name: True),
-    ("MBC", ["ae", "sa"], lambda name: name.lower().startswith("mbc")
+    ("Lebanon", ["lb", "sa"], lambda country, name: country == "lb"
+        or name.lower() in ("fairuz", "bab al hara")),
+    ("Israel", ["il"], lambda country, name: True),
+    ("MBC", ["ae", "sa"], lambda country, name: name.lower().startswith("mbc")
         and not any(w in name.lower() for w in ("masr", "egypt", "persia"))),
 ]
 
@@ -83,7 +85,7 @@ def main():
         for code in codes:
             for title, attrs, url, extra in parse(fetch(STREAMS.format(code=code))):
                 name = clean(title)
-                if not name or not accept(name):
+                if not name or not accept(code, name):
                     continue
                 m = QUALITY.search(title)
                 quality = int(m.group(1)) if m else 0
