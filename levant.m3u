@@ -19,10 +19,14 @@ https://svs.itworkscdn.net/alimanlive/imantv.smil/playlist.m3u8
 http://alwifaklive.info:1935/live/myStream/playlist.m3u8
 #EXTINF:-1 tvg-id="ArabicaTV.lb@SD" tvg-name="Arabica TV" tvg-logo="https://i.imgur.com/sTOoDy1.png" group-title="Lebanon",Arabica TV
 http://istream.binarywaves.com:8081/hls/arabica/playlist.m3u8
+#EXTINF:-1 tvg-id="BabAlHara.sa@SD" tvg-name="Bab Al Hara" tvg-logo="https://i.imgur.com/QtlnZbq.png" group-title="Lebanon",Bab Al Hara
+https://shd-amg-fast.edgenextcdn.net/tx010/playlist.m3u8
 #EXTINF:-1 tvg-id="CharityTV.lb@SD" tvg-name="Charity TV" tvg-logo="https://i.imgur.com/U9z8WBY.png" group-title="Lebanon",Charity TV
 https://652930de05533.streamlock.net/live/ngrp:livestream_all/playlist.m3u8
 #EXTINF:-1 tvg-id="CharityTV.lb@SD" tvg-name="CharityTV" tvg-logo="https://i.imgur.com/U9z8WBY.png" group-title="Lebanon",CharityTV (backup 1)
 http://185.105.4.236:1935/live/ngrp:livestream_all/live.m3u8
+#EXTINF:-1 tvg-id="Fairuz.sa@HD" tvg-name="Fairuz" tvg-logo="https://shahid.mbc.net/mediaObject/f809d51c-e83d-43c9-8236-78731c2216ad?type=png" group-title="Lebanon",Fairuz
+https://shd-amg-fast.edgenextcdn.net/tx029/playlist.m3u8
 #EXTINF:-1 tvg-id="FutureTV.lb@SD" tvg-name="Future TV" tvg-logo="https://i.imgur.com/OaqEpwe.png" group-title="Lebanon",Future TV
 https://live.kwikmotion.com/futurelive/ftv.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="LanaTV.lb@SD" tvg-name="Lana TV" tvg-logo="https://i.imgur.com/xPoycVY.png" group-title="Lebanon",Lana TV
